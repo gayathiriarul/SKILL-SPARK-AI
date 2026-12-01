@@ -1,0 +1,6 @@
+{
+  "name": "SkillSpark AI",
+  "description": "AI-Powered Skill-to-Career Platform helping college students and fresh graduates verify practical skills, bridge skill gaps, build real-world projects, enhance resumes, and prepare for technical interviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

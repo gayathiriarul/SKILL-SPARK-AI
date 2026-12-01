@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Minimal non-PII user anchor document for Master Gate relational checks.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private student profile with academic details, PII, career preferences, and selected role/project pointers.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "college": { "type": "string", "maxLength": 200 },
+        "degree": { "type": "string", "maxLength": 160 },
+        "graduationYear": { "type": "string", "maxLength": 16 },
+        "experienceLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "interestedDomains": { "type": "array" },
+        "preferredRoles": { "type": "array" },
+        "preferredLanguages": { "type": "array" },
+        "preferredTechnologies": { "type": "array" },
+        "preferredWorkType": { "type": "string", "maxLength": 80 },
+        "careerInterests": { "type": "string", "maxLength": 2000 },
+        "previousInternships": { "type": "string", "maxLength": 3000 },
+        "academicProjects": { "type": "string", "maxLength": 3000 },
+        "personalProjects": { "type": "string", "maxLength": 3000 },
+        "technicalExperience": { "type": "string", "maxLength": 3000 },
+        "selectedRoleId": { "type": "string", "maxLength": 128 },
+        "selectedRoleTitle": { "type": "string", "maxLength": 160 },
+        "customJobDescription": { "type": "string", "maxLength": 12000 },
+        "selectedProjectId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "experienceLevel", "createdAt", "updatedAt"]
+    },
+    "ResumeAnalysis": {
+      "title": "ResumeAnalysis",
+      "description": "Parsed and student-editable resume extraction and skill evidence classification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "extractedText": { "type": "string", "maxLength": 25000 },
+        "analysisData": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fileName", "extractedText", "analysisData", "createdAt", "updatedAt"]
+    },
+    "RoleRecommendation": {
+      "title": "RoleRecommendation",
+      "description": "AI-recommended entry-level career role card with suitability rationale and roadmap.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "matchReason": { "type": "string", "maxLength": 2000 },
+        "relevantSkills": { "type": "array" },
+        "supportingEvidence": { "type": "array" },
+        "skillsToImprove": { "type": "array" },
+        "newSkillsRequired": { "type": "array" },
+        "learningPath": { "type": "array" },
+        "suggestedProjects": { "type": "array" },
+        "effortEstimate": { "type": "string", "maxLength": 500 },
+        "assumptions": { "type": "string", "maxLength": 1500 },
+        "rank": { "type": "integer" },
+        "isSaved": { "type": "boolean" },
+        "isTarget": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "roleId", "title", "description", "matchReason", "rank", "isSaved", "isTarget", "createdAt", "updatedAt"]
+    },
+    "TargetRoleRequirement": {
+      "title": "TargetRoleRequirement",
+      "description": "Structured industry skill requirements for the student's target role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "customJdText": { "type": "string", "maxLength": 12000 },
+        "requirements": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "roleId", "roleTitle", "requirements", "createdAt", "updatedAt"]
+    },
+    "SkillGapItem": {
+      "title": "SkillGapItem",
+      "description": "Individual skill gap classification, supporting context flags, and practical assessment level.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "skillId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Core", "Commonly Useful", "Optional Advanced"] },
+        "importance": { "type": "integer" },
+        "isPriority": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "resume_mentioned",
+            "project_evidence",
+            "assessment_required",
+            "assessment_in_progress",
+            "assessment_completed",
+            "practically_assessed",
+            "needs_improvement"
+          ]
+        },
+        "assessedLevel": {
+          "type": "string",
+          "enum": [
+            "Not Assessed",
+            "Beginner — Needs Foundation",
+            "Developing — Basic Understanding",
+            "Intermediate — Practical Understanding",
+            "Strong — Good Practical Understanding",
+            "Strong — High Assessment Performance",
+            "Foundational",
+            "Intermediate",
+            "Proficient",
+            "Needs Improvement"
+          ]
+        },
+        "resumeMentioned": { "type": "boolean" },
+        "projectEvidence": { "type": "boolean" },
+        "resumeEvidenceNote": { "type": "string", "maxLength": 400 },
+        "projectEvidenceNote": { "type": "string", "maxLength": 400 },
+        "assessmentResultSummary": { "type": "string", "maxLength": 600 },
+        "evidenceSummary": { "type": "string", "maxLength": 400 },
+        "whyItMatters": { "type": "string", "maxLength": 1500 },
+        "learningNeeds": { "type": "string", "maxLength": 1500 },
+        "recommendedModuleTitle": { "type": "string", "maxLength": 200 },
+        "recommendedExercise": { "type": "string", "maxLength": 1000 },
+        "relatedProjectOpportunity": { "type": "string", "maxLength": 1000 },
+        "trainingCompleted": { "type": "boolean" },
+        "assessmentScore": { "type": "number" },
+        "assessmentAttempts": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "skillId", "name", "category", "importance", "status", "trainingCompleted", "assessmentScore", "assessmentAttempts", "createdAt", "updatedAt"]
+    },
+    "TrainingModuleRecord": {
+      "title": "TrainingModuleRecord",
+      "description": "Structured AI training module content and student practical assessment tracking.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "moduleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "skillName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "moduleContent": { "type": "object" },
+        "completedLessons": { "type": "array" },
+        "completedExercises": { "type": "array" },
+        "assessmentAttempts": { "type": "integer" },
+        "lastScore": { "type": "number" },
+        "passed": { "type": "boolean" },
+        "assessedLevel": {
+          "type": "string",
+          "enum": [
+            "Not Assessed",
+            "Beginner — Needs Foundation",
+            "Developing — Basic Understanding",
+            "Intermediate — Practical Understanding",
+            "Strong — Good Practical Understanding",
+            "Strong — High Assessment Performance",
+            "Foundational",
+            "Intermediate",
+            "Proficient",
+            "Needs Improvement"
+          ]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "moduleId", "skillName", "difficulty", "moduleContent", "assessmentAttempts", "lastScore", "passed", "createdAt", "updatedAt"]
+    },
+    "ProjectRecord": {
+      "title": "ProjectRecord",
+      "description": "Recommended real-world project, active mentor workspace tasks, and evaluation report.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "domain": { "type": "string", "maxLength": 100 },
+        "difficultyLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "isSaved": { "type": "boolean" },
+        "isSelected": { "type": "boolean" },
+        "projectSpec": { "type": "object" },
+        "workspaceData": { "type": "object" },
+        "evaluationReport": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "projectId", "title", "domain", "difficultyLevel", "isSaved", "isSelected", "projectSpec", "createdAt", "updatedAt"]
+    },
+    "ResumeDraft": {
+      "title": "ResumeDraft",
+      "description": "Evidence-backed resume enhancement draft and completeness checklist.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "draftId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetRoleTitle": { "type": "string", "maxLength": 160 },
+        "professionalSummary": { "type": "string", "maxLength": 3000 },
+        "technicalSkills": { "type": "array" },
+        "projectBullets": { "type": "array" },
+        "internshipBullets": { "type": "array" },
+        "achievements": { "type": "array" },
+        "roleRecommendations": { "type": "array" },
+        "checklist": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "draftId", "targetRoleTitle", "professionalSummary", "createdAt", "updatedAt"]
+    },
+    "InterviewPrepRecord": {
+      "title": "InterviewPrepRecord",
+      "description": "Role-specific and project-specific interview questions and practice evaluations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prepId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetRoleTitle": { "type": "string", "maxLength": 160 },
+        "prepData": { "type": "object" },
+        "practiceHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "prepId", "targetRoleTitle", "prepData", "createdAt", "updatedAt"]
+    },
+    "SkillAssessmentAttempt": {
+      "title": "SkillAssessmentAttempt",
+      "description": "20-question practical skill assessment attempt with sanitized questions (no private answer keys), locked responses, weighted section scores, and post-evaluation learning recommendations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "skillId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "skillName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "attemptNumber": { "type": "integer" },
+        "assessmentVersion": { "type": "string", "maxLength": 40 },
+        "questions": { "type": "array" },
+        "responses": { "type": "object" },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "submitted_pending_evaluation", "evaluated"]
+        },
+        "locked": { "type": "boolean" },
+        "startedAtIso": { "type": "string", "maxLength": 64 },
+        "submittedAtIso": { "type": "string", "maxLength": 64 },
+        "evaluatedAtIso": { "type": "string", "maxLength": 64 },
+        "evaluationMethodNote": { "type": "string", "maxLength": 500 },
+        "sectionScores": { "type": "object" },
+        "finalScore": { "type": "number" },
+        "assessedLevel": {
+          "type": "string",
+          "enum": [
+            "Not Assessed",
+            "Beginner — Needs Foundation",
+            "Developing — Basic Understanding",
+            "Intermediate — Practical Understanding",
+            "Strong — Good Practical Understanding",
+            "Strong — High Assessment Performance",
+            "Foundational",
+            "Intermediate",
+            "Proficient",
+            "Needs Improvement"
+          ]
+        },
+        "recommendedStatus": {
+          "type": "string",
+          "enum": ["practically_assessed", "needs_improvement"]
+        },
+        "strengths": { "type": "array" },
+        "areasForImprovement": { "type": "array" },
+        "recommendedNextSteps": { "type": "array" },
+        "targetedLearningPlan": { "type": "array" },
+        "questionOutcomes": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "attemptId",
+        "skillId",
+        "skillName",
+        "attemptNumber",
+        "assessmentVersion",
+        "questions",
+        "responses",
+        "status",
+        "locked",
+        "startedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Master Gate non-PII user account anchor."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Split collection for student PII, academic background, and career preferences."
+    },
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/ResumeAnalysis" },
+      "description": "Uploaded resume extractions and editable intelligence analysis."
+    },
+    "/users/{userId}/roleRecommendations/{roleId}": {
+      "schema": { "$ref": "#/entities/RoleRecommendation" },
+      "description": "AI-recommended career roles ranked for the student."
+    },
+    "/users/{userId}/targetRequirements/{roleId}": {
+      "schema": { "$ref": "#/entities/TargetRoleRequirement" },
+      "description": "Structured skill requirements for the student's target role and custom JD."
+    },
+    "/users/{userId}/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillGapItem" },
+      "description": "Skill gap classification and practical evidence progress."
+    },
+    "/users/{userId}/trainingModules/{moduleId}": {
+      "schema": { "$ref": "#/entities/TrainingModuleRecord" },
+      "description": "Personalized learning modules and assessment records."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectRecord" },
+      "description": "Real-world project recommendations, active workspace, and project reviews."
+    },
+    "/users/{userId}/resumeDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/ResumeDraft" },
+      "description": "Evidence-backed resume enhancement drafts and checklist."
+    },
+    "/users/{userId}/interviewPreps/{prepId}": {
+      "schema": { "$ref": "#/entities/InterviewPrepRecord" },
+      "description": "Role-specific and project-specific interview prep and feedback."
+    },
+    "/users/{userId}/assessmentAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/SkillAssessmentAttempt" },
+      "description": "20-question practical skill assessment attempts, locked submissions, and post-evaluation results (without server answer keys)."
+    }
+  }
+}
